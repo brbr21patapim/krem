@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRANDY 21 — KREM | 01.01.2027</title>
+
+  <!-- Google Fonts: Inter & Space Mono for crisp tabular countdown digits -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Base reset & dark charcoal aesthetic */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #070709;
+      color: #f4f4f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tabular {
+      font-family: 'Space Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle animated film grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient deep purple & crimson glowing orbs */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: pulseGlow 12s ease-in-out infinite alternate;
+    }
+
+    .glow-purple {
+      top: -12%;
+      left: 15%;
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      background: radial-gradient(circle, rgba(109, 40, 217, 0.75) 0%, rgba(109, 40, 217, 0) 70%);
+    }
+
+    .glow-crimson {
+      bottom: -15%;
+      right: 10%;
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      background: radial-gradient(circle, rgba(190, 18, 60, 0.65) 0%, rgba(190, 18, 60, 0) 70%);
+      animation-delay: -6s;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.28;
+      }
+      100% {
+        transform: translate(24px, -18px) scale(1.12);
+        opacity: 0.42;
+      }
+    }
+
+    /* Semi-transparent smoky eyes background layer */
+    .eyes-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eyes-parallax-layer {
+      position: relative;
+      width: 112%;
+      height: 112%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .eyes-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      opacity: 0.32;
+      mix-blend-mode: lighten;
+      filter: contrast(1.25) saturate(0.45) brightness(0.9);
+      animation: eyesBreathe 10s ease-in-out infinite alternate;
+    }
+
+    /* Subtle slow breathing/pulse for the eyes */
+    @keyframes eyesBreathe {
+      0% {
+        transform: scale(1);
+        opacity: 0.24;
+      }
+      50% {
+        opacity: 0.36;
+      }
+      100% {
+        transform: scale(1.06);
+        opacity: 0.28;
+      }
+    }
+
+    /* Fallback smoky-eye silhouette if eyes.jpg is missing */
+    .eyes-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.3;
+      mix-blend-mode: screen;
+      animation: eyesBreathe 10s ease-in-out infinite alternate;
+    }
+
+    /* Dark vignette fading the edges seamlessly into #070709 */
+    .eyes-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(7, 7, 9, 0.12) 0%, rgba(7, 7, 9, 0.68) 65%, rgba(7, 7, 9, 0.98) 100%),
+        linear-gradient(to bottom, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.1) 30%, rgba(7, 7, 9, 0.15) 70%, rgba(7, 7, 9, 0.88) 100%);
+    }
+
+    /* Subtle drifting particle canvas */
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Glassmorphism countdown card */
+    .timer-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Primary CTA button with striking hover glow */
+    .cta-btn {
+      position: relative;
+      background: #f4f4f5;
+      color: #070709;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background-color 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(225, 29, 72, 0.45), 0 0 64px rgba(124, 58, 237, 0.35);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    /* Subtle display title shadow */
+    .title-glow {
+      text-shadow: 0 0 40px rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen antialiased selection:bg-rose-600/40 selection:text-white">
+
+  <!-- Ambient visual layers -->
+  <div class="ambient-glow glow-purple"></div>
+  <div class="ambient-glow glow-crimson"></div>
+
+  <!--
+    IMPORTANT: Upload your smoky eyes image named "eyes.jpg" into the exact same
+    GitHub Pages repository folder as this index.html file.
+    If eyes.jpg is not found yet, a subtle CSS/SVG smoky-eye silhouette fallback will display.
+  -->
+  <div class="eyes-bg-wrapper" aria-hidden="true">
+    <div id="eyes-parallax" class="eyes-parallax-layer">
+      <img
+        id="eyes-img"
+        src="eyes.jpg"
+        alt=""
+        class="eyes-img"
+        onerror="this.style.display='none'; document.getElementById('eyes-fallback').style.display='flex';"
+      />
+      <div id="eyes-fallback" class="eyes-fallback">
+        <svg viewBox="0 0 800 300" class="w-full max-w-4xl h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="smokyAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.35" />
+              <stop offset="55%" stop-color="#6d28d9" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#070709" stop-opacity="0" />
+            </radialGradient>
+            <filter id="heavyBlur" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+            <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" />
+            </filter>
+          </defs>
+          <!-- Left Eye Smoky Shadow -->
+          <ellipse cx="255" cy="150" rx="115" ry="52" fill="url(#smokyAura)" filter="url(#heavyBlur)" />
+          <!-- Right Eye Smoky Shadow -->
+          <ellipse cx="545" cy="150" rx="115" ry="52" fill="url(#smokyAura)" filter="url(#heavyBlur)" />
+          <!-- Left Eye Silhouette -->
+          <path d="M165 150 C205 112, 300 112, 345 152 C300 176, 205 178, 165 150 Z" fill="#09090b" stroke="#e4e4e7" stroke-opacity="0.35" stroke-width="2" filter="url(#softBlur)" />
+          <circle cx="255" cy="148" r="18" fill="#18181b" stroke="#d8b4fe" stroke-opacity="0.45" stroke-width="1.5" />
+          <circle cx="259" cy="143" r="4" fill="#f4f4f5" fill-opacity="0.65" />
+          <!-- Right Eye Silhouette -->
+          <path d="M455 152 C500 112, 595 112, 635 150 C595 178, 500 176, 455 152 Z" fill="#09090b" stroke="#e4e4e7" stroke-opacity="0.35" stroke-width="2" filter="url(#softBlur)" />
+          <circle cx="545" cy="148" r="18" fill="#18181b" stroke="#d8b4fe" stroke-opacity="0.45" stroke-width="1.5" />
+          <circle cx="549" cy="143" r="4" fill="#f4f4f5" fill-opacity="0.65" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="eyes-vignette" aria-hidden="true"></div>
+
+  <canvas id="particles"></canvas>
+  <div class="film-grain"></div>
+
+  <!-- Top Artist Label -->
+  <header class="relative z-10 w-full flex justify-center pt-10 sm:pt-12 px-6">
+    <span class="text-xs sm:text-sm font-semibold tracking-[0.42em] uppercase text-zinc-300/90 select-none">
+      BRANDY 21
+    </span>
+  </header>
+
+  <!-- Main Center Content -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto px-5 sm:px-6 flex flex-col items-center text-center my-auto py-12">
+
+    <!-- Release Title -->
+    <h1 class="title-glow text-6xl sm:text-8xl md:text-[7.2rem] font-black tracking-[-0.04em] leading-none text-white select-none">
+      KREM
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="mt-4 sm:mt-5 text-[11px] sm:text-xs font-medium tracking-[0.34em] uppercase text-zinc-400">
+      NEW SINGLE &bull; 01.01.2027
+    </p>
+
+    <!-- Countdown Grid -->
+    <div id="countdown-wrapper" class="mt-10 sm:mt-12 w-full">
+      <div id="countdown" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+        <!-- Days -->
+        <div class="timer-card rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center">
+          <span id="days" class="font-mono-tabular text-2xl sm:text-4xl font-bold text-white leading-none">00</span>
+          <span class="mt-2 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-zinc-500">Days</span>
+        </div>
+        <!-- Hours -->
+        <div class="timer-card rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center">
+          <span id="hours" class="font-mono-tabular text-2xl sm:text-4xl font-bold text-white leading-none">00</span>
+          <span class="mt-2 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-zinc-500">Hours</span>
+        </div>
+        <!-- Minutes -->
+        <div class="timer-card rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center">
+          <span id="minutes" class="font-mono-tabular text-2xl sm:text-4xl font-bold text-white leading-none">00</span>
+          <span class="mt-2 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-zinc-500">Min</span>
+        </div>
+        <!-- Seconds -->
+        <div class="timer-card rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center">
+          <span id="seconds" class="font-mono-tabular text-2xl sm:text-4xl font-bold text-rose-400 leading-none">00</span>
+          <span class="mt-2 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-zinc-500">Sec</span>
+        </div>
+      </div>
+
+      <!-- Shown automatically when timer hits zero -->
+      <div id="out-now" class="hidden py-4">
+        <span class="inline-block font-mono-tabular text-2xl sm:text-4xl font-bold tracking-[0.28em] uppercase text-white title-glow">
+          OUT NOW
+        </span>
+      </div>
+    </div>
+
+    <!-- Primary Call to Action Button -->
+    <div class="mt-10 sm:mt-12">
+      <a
+        href="https://distrokid.com/hyperfollow/brandy21/krem?utm_campaign=website&utm_medium=Email+&utm_source=SendGrid"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-btn inline-flex items-center justify-center rounded-full px-8 sm:px-10 py-4 text-xs sm:text-sm font-extrabold tracking-[0.2em] uppercase"
+      >
+        PRE-SAVE / LISTEN
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Minimal Monochrome Social Links Footer -->
+  <footer class="relative z-10 w-full flex flex-col items-center pb-9 sm:pb-11 px-6 gap-5">
+    <nav aria-label="Social Links" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-[11px] tracking-[0.22em] uppercase text-zinc-500">
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">
+        Spotify
+      </a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">
+        TikTok
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">
+        Instagram
+      </a>
+      <a href="https://t.me/brandygram21" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">
+        Telegram
+      </a>
+    </nav>
+    <p class="text-[10px] tracking-[0.2em] uppercase text-zinc-700 select-none">
+      &copy; 2027 BRANDY 21
+    </p>
+  </footer>
+
+  <!-- Countdown & Ambient Particles Logic -->
+  <script>
+    // -----------------------------------------
+    // 1. Real-Time Countdown to Jan 1, 2027 00:00:00 (Local Time)
+    // -----------------------------------------
+    const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const countdownEl = document.getElementById('countdown');
+    const outNowEl = document.getElementById('out-now');
+
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownEl.classList.add('hidden');
+        outNowEl.classList.remove('hidden');
+        return false;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+
+      return true;
+    }
+
+    if (updateCountdown()) {
+      const timerInterval = setInterval(() => {
+        const active = updateCountdown();
+        if (!active) clearInterval(timerInterval);
+      }, 1000);
+    }
+
+    // -----------------------------------------
+    // 2. Subtle Drifting Ambient Particles
+    // -----------------------------------------
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(48, Math.floor((width * height) / 28000));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.4 + 0.4,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22 - 0.08,
+          alpha: Math.random() * 0.35 + 0.08
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244, 244, 245, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    // -----------------------------------------
+    // 3. Subtle Mouse-Follow Parallax for Smoky Eyes
+    // -----------------------------------------
+    const eyesParallax = document.getElementById('eyes-parallax');
+    if (eyesParallax) {
+      window.addEventListener('mousemove', (e) => {
+        const xRatio = (e.clientX / window.innerWidth - 0.5) * 2;
+        const yRatio = (e.clientY / window.innerHeight - 0.5) * 2;
+        const moveX = xRatio * -16;
+        const moveY = yRatio * -10;
+        eyesParallax.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+      });
+    }
+
+    window.onload = function () {
+      resizeCanvas();
+      initParticles();
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
